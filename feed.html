@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- titlu-->
+    <title>Lumini și umbre ale conflictului</title>
+
+    <!-- stiluri-->
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- scripturi -->
+    <script src="/scripts/script.js"></script>
+    <script src="/scripts/components.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <!-- fonturi -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@1,100&display=swap" rel="stylesheet">
+</head>
+<style>
+    #nav7{
+        color:var(--dark);
+        background-color: var(--header-hover);
+    }
+    .app{
+        margin: 2% 0 0 0;
+    }
+    .gtranslate_wrapper{
+        display: flex;
+        justify-content: flex-end;
+        padding : 2% 9% 0 0;
+    }
+</style>
+
+<body>
+    <main-header></main-header>
+
+    <div class="container" style="margin-top:5%;margin-bottom:10%;">
+        <ul class="nav nav-tabs justify-content-center sticky-top bg-light">
+            <li class="nav-item">
+              <a class="nav-link" data-bs-toggle="tab" href="#tab1">Statistici</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" data-bs-toggle="tab" href="#tab2">Ultimele știri</a>
+            </li>
+          </ul>
+
+          <div class="tab-content border-end border-bottom border-start">
+            <div class="tab-pane container fade" id="tab1">
+                <div class="consecinte">
+                    
+                    <div class="stats" align="center">
+                        <table>
+                            <th>
+                                Statistici la 12 Martie 2024
+                            </th>
+                            <th>Date</th>
+                            <th>Sursa</th>
+                            <tr>
+                                <td>Morți</td>
+                                <td>30.900</td>
+                                <td>NBC News</td>
+                            </tr>
+                            <tr>
+                                <td>Răniți</td>
+                                <td>72.654</td>
+                                <td>Al Jazeera</td>
+                            </tr>
+                            <tr>
+                                <td>Dispăruți</td>
+                                <td>peste 8.000</td>
+                                <td>Al Jazeera</td>
+                            </tr>
+                            <tr>
+                                <td>Clădiri rezidențiale distruse</td>
+                                <td>65.000</td>
+                                <td>The Guardian</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="stats" align="center">
+                        <table>
+                            <th>
+                                Statistici la 15 Ianuarie 2025
+                            </th>
+                            <th>Date</th>
+                            <th>Sursa</th>
+                            <tr>
+                                <td>Morți</td>
+                                <td>48.489</td>
+                                <td>UNRWA</td>
+                            </tr>
+                            <tr>
+                                <td>Răniți</td>
+                                <td>123.584</td>
+                                <td>Wikipedia + UNRWA</td>
+                            </tr>
+                            <tr>
+                                <td>Dispăruți</td>
+                                <td>peste 10.000</td>
+                                <td>Wikipedia</td>
+                            </tr>
+                            <tr>
+                                <td>Clădiri rezidențiale distruse</td>
+                                <td>55-75%</td>
+                                <td>Agerpres + NY Post</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <iframe style="height:800px; width:100%;" src="https://app.powerbi.com/view?r=eyJrIjoiOTg5NTZlOWQtNmJhYy00MDQ0LWIyMmEtMzA0NDA1YTlkYmZiIiwidCI6IjBmOWUzNWRiLTU0NGYtNGY2MC1iZGNjLTVlYTQxNmU2ZGM3MCIsImMiOjh9"
+                frameborder="0"></iframe>
+            </div>
+            <div class="tab-pane container active" id="tab2">
+                <div class="app">
+                    <rssapp-magazine id="t6b3VjpTaCQH1wmA"></rssapp-magazine><script src="https://widget.rss.app/v1/magazine.js" type="text/javascript" async></script>
+                </div>
+            </div>
+          </div>
+    </div>
+    
+</body>
+</html>
