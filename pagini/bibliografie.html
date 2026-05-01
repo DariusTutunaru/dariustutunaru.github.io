@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliografie</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-green: #39ff14;
+            --cyber-black: #050507;
+            --card-bg: rgba(10, 10, 15, 0.95);
+        }
+
+        body {
+            background-color: var(--cyber-black);
+            color: #eeeeee;
+            font-family: 'Space Grotesk', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .page-header {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            background-image: linear-gradient(rgba(5,5,7,0.85), rgba(5,5,7,0.85)), url('https://images.unsplash.com/photo-1518433278981-939779df5390?q=80&w=2070');
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .header-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin: 0;
+        }
+
+        .content-section { padding: 60px 0; }
+
+        .biblio-category {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            color: var(--neon-green);
+            font-family: 'Fira Code', monospace;
+            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(57, 255, 20, 0.3);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .biblio-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--neon-blue);
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .biblio-item:hover {
+            background: rgba(0, 242, 255, 0.05);
+            transform: translateX(10px);
+        }
+
+        .biblio-num {
+            color: var(--neon-blue);
+            font-family: 'Fira Code', monospace;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .author { color: var(--neon-blue); font-weight: bold; }
+        .title { font-style: italic; color: #fff; }
+        
+        .link-url { 
+            color: var(--neon-green); 
+            text-decoration: none; 
+            word-break: break-all;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+        .link-url:hover { text-decoration: underline; }
+
+        .nav-link-custom {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            transition: 0.3s;
+        }
+        .nav-link-custom:hover { color: var(--neon-green); }
+
+        footer {
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: #000;
+        }
+        .footer-school {
+            color: var(--neon-blue);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="header-content container text-center">
+            <a href="../index.html" class="nav-link-custom mb-3 d-inline-block"><i class="bi bi-arrow-left"></i> SYSTEM_EXIT</a>
+            <h1>Bibliografie</h1>
+        </div>
+    </header>
+
+    <main class="content-section container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                
+                <div class="biblio-category">
+                    <h3 class="category-title">I. Literatură de specialitate (Cărți și Tratate)</h3>
+                    
+                    <div class="biblio-item">
+                        <span class="biblio-num">1.</span>
+                        <span class="author">Knuth, Donald E.</span> – <span class="title">The Art of Computer Programming, Volume 4, Fascicle 5: Mathematical Preliminaries Redux; Backtracking; Genetic Algorithms</span>, Addison-Wesley Professional, 2020.
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">2.</span>
+                        <span class="author">Cormen, Thomas H.; Leiserson, Charles E.; Rivest, Ronald L.; Stein, Clifford</span> – <span class="title">Introducere în Algoritmi</span>, Ediția a III-a, Editura Agora, 2011.
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">3.</span>
+                        <span class="author">Cerchez, Emanuela; Șerban, Marinel</span> – <span class="title">Programarea în limbajul C++</span>, Editura Polirom, Iași, 2005.
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">4.</span>
+                        <span class="author">Sedgewick, Robert; Wayne, Kevin</span> – <span class="title">Algorithms</span>, Fourth Edition, Addison-Wesley Professional, 2011.
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">5.</span>
+                        <span class="author">Skiena, Steven S.</span> – <span class="title">The Algorithm Design Manual</span>, Second Edition, Springer, 2008.
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">6.</span>
+                        <span class="author">Singh, Simon</span> – <span class="title">Cartea Codurilor: Istoria secretă a criptografiei de la Egiptul antic până la informatica cuantică</span>, Editura Humanitas, 2017.
+                    </div>
+                </div>
+
+                <div class="biblio-category">
+                    <h3 class="category-title">II. Manuale școlare și suporturi de curs</h3>
+                    
+                    <div class="biblio-item">
+                        <span class="biblio-num">7.</span>
+                        <span class="author">Sorin, Tudor</span> – <span class="title">Informatica: Manual pentru clasa a XI-a (Limbajul C++)</span>, Editura L&S Soft, București.
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">8.</span>
+                        <span class="author">Miloșescu, Mariana</span> – <span class="title">Informatica: Manual pentru clasa a XI-a, Profilul Real</span>, Editura Didactică și Pedagogică, București.
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">9.</span>
+                        <span class="author">Popescu, Cristian</span> – <span class="title">Tehnici de Programare: Note de curs</span>, Facultatea de Automatică și Calculatoare, Universitatea Politehnica din București.
+                    </div>
+                </div>
+
+                <div class="biblio-category">
+                    <h3 class="category-title">III. Resurse Digitale și Documentație Online</h3>
+                    
+                    <div class="biblio-item">
+                        <span class="biblio-num">10.</span>
+                        <strong>GeeksforGeeks</strong> – Analysis of Algorithms: Backtracking Introduction.<br>
+                        <a href="https://www.geeksforgeeks.org/backtracking-algorithms/" target="_blank" class="link-url">https://www.geeksforgeeks.org/backtracking-algorithms/</a>
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">11.</span>
+                        <strong>InfoArena</strong> – Arhiva educațională: Metoda Backtracking.<br>
+                        <a href="https://www.infoarena.ro/problema/backtracking" target="_blank" class="link-url">https://www.infoarena.ro/problema/backtracking</a>
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">12.</span>
+                        <strong>PbInfo</strong> – Articole de algoritmică: Tehnica Backtracking.<br>
+                        <a href="https://www.pbinfo.ro/articole/tema/3/backtracking" target="_blank" class="link-url">https://www.pbinfo.ro/articole/tema/3/backtracking</a>
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">13.</span>
+                        <strong>Wikipedia: The Free Encyclopedia</strong> – Backtracking.<br>
+                        <a href="https://en.wikipedia.org/wiki/Backtracking" target="_blank" class="link-url">https://en.wikipedia.org/wiki/Backtracking</a>
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">14.</span>
+                        <strong>Bletchley Park National Museum</strong> – The Bombe Machine and the Decryption of Enigma.<br>
+                        <a href="https://bletchleypark.org.uk/" target="_blank" class="link-url">https://bletchleypark.org.uk/</a>
+                    </div>
+
+                    <div class="biblio-item">
+                        <span class="biblio-num">15.</span>
+                        <strong>CP-Algorithms</strong> – Recursive Search and Backtracking.<br>
+                        <a href="https://cp-algorithms.com/" target="_blank" class="link-url">https://cp-algorithms.com/</a>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-center mt-5">
+                    <a href="enigma.html" class="nav-link-custom"><i class="bi bi-arrow-left-circle"></i> BACK</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-school">COLEGIUL NAȚIONAL „GEORGE COȘBUC” MOTRU</div>
+            <p style="text-align: center" class="small text-muted mb-0">Proiect de Atestat &bull; Tutunaru C.M. Darius-Mihai &bull; 2026</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structuri Combinatoriale</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-green: #39ff14;
+            --cyber-black: #050507;
+            --card-bg: rgba(10, 10, 15, 0.96);
+            --code-block: #0d0d14;
+        }
+
+        body {
+            background-color: var(--cyber-black);
+            color: #eeeeee;
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.8;
+        }
+
+        .page-header {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            background-image: linear-gradient(rgba(5,5,7,0.85), rgba(5,5,7,0.85)), url('https://images.unsplash.com/photo-1518433278981-939779df5390?q=80&w=2070');
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .header-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin: 0;
+        }
+
+        .content-section { padding: 100px 0; background: linear-gradient(to bottom, var(--cyber-black), #080810); }
+
+        .glass-container {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            margin-bottom: 80px;
+        }
+
+        h2 { color: var(--neon-green); font-family: 'Fira Code', monospace; font-size: 1.8rem; margin-top: 60px; margin-bottom: 30px; border-bottom: 1px solid rgba(57, 255, 20, 0.1); padding-bottom: 10px;}
+        h3 { color: var(--neon-blue); font-size: 1.5rem; margin-top: 40px; margin-bottom: 20px; font-weight: 700;}
+
+        p { font-size: 1.15rem; margin-bottom: 25px; text-align: justify; opacity: 0.95; }
+
+
+        .img-container {
+            margin: 40px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 242, 255, 0.15);
+            background: #000;
+            text-align: center;
+        }
+        .img-container img { max-width: 100%; opacity: 0.7; transition: 0.4s; }
+        .img-container:hover img { opacity: 1; transform: scale(1.02); }
+        .img-label { padding: 15px; font-size: 0.9rem; color: #666; font-family: 'Fira Code'; }
+
+        .code-box {
+            background: var(--code-block);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .code-lang {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--neon-blue);
+            padding: 5px 15px;
+            font-size: 0.75rem;
+            font-family: 'Fira Code';
+            display: inline-block;
+            border-bottom-right-radius: 10px;
+        }
+        pre { padding: 25px; color: #a9b7c6; font-family: 'Fira Code', monospace; font-size: 0.95rem; margin-bottom: 0; }
+        .c-kw { color: #cc7832; } /* Keywords */
+        .c-fn { color: #ffc66d; } /* Functions */
+        .c-cm { color: #808080; } /* Comments */
+
+        .nav-link-custom {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center; gap: 10px;
+        }
+        .nav-link-custom:hover { color: var(--neon-green); transform: translateX(5px); }
+
+        footer {
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: #000;
+        }
+
+        .footer-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-school {
+            color: var(--neon-blue);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="header-content container">
+            <a href="../index.html" class="nav-link-custom mb-5"><i class="bi bi-arrow-left"></i> SYSTEM_EXIT</a>
+            <h1>Structuri Combinatoriale</h1>
+        </div>
+    </header>
+
+    <main class="content-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    
+                    <div class="glass-container">
+                        <h2>3.1. Permutări, Aranjamente și Combinări</h2>
+                        <p>Generarea structurilor combinatoriale reprezintă una dintre cele mai frecvente aplicații ale metodei Backtracking. Aceste probleme presupun construirea tuturor configurațiilor posibile ale unei mulțimi de elemente, respectând reguli specifice de ordine și selecție. Fiecare tip de structură combinatorială impune un set particular de condiții de validitate asupra vectorului soluție.</p>
+
+                        <div class="img-container pt-5">
+                            <img src="../assets/1-spatiul_starilor.png" style="height: 300px; object-fit: cover;" alt="Math Grid">
+                            <div class="img-label">// FIG.1 - VIZUALIZAREA_SPAȚIULUI_STĂRILOR</div>
+                        </div>
+
+                        <h3>1. Permutările unei mulțimi</h3>
+                        <p>Se dă o mulțime cu n elemente. Se cere să se afișeze toate modurile în care pot fi rânduite elementele mulțimii. În vectorul soluție x, un element nu are voie să apară de mai multe ori. </p>
+                        <p>Condiția de validitate la pasul k: x[k] nu a mai fost pus anterior în vectorul x (de la poziția 1 la k-1).</p>
+                        
+                        <div class="code-box">
+                            <div class="code-lang">C++ / Permutări</div>
+<pre>
+<span class="c-kw">bool</span> <span class="c-fn">Valid</span>(<span class="c-kw">int</span> k) {
+    <span class="c-kw">for</span>(<span class="c-kw">int</span> i = 1; i < k; i++)
+        <span class="c-kw">if</span>(x[k] == x[i]) <span class="c-kw">return false</span>;
+    <span class="c-kw">return true</span>;
+}
+
+<span class="c-kw">void</span> <span class="c-fn">Back</span>(<span class="c-kw">int</span> k) {
+    <span class="c-kw">for</span>(<span class="c-kw">int</span> i = 1; i <= n; i++) {
+        x[k] = i;
+        <span class="c-kw">if</span>(Valid(k)) {
+            <span class="c-kw">if</span>(k == n) Afisare();
+            <span class="c-kw">else</span> Back(k + 1);
+        }
+    }
+}
+</pre>
+                        </div>
+
+                        <h3>2. Aranjamente</h3>
+                        <p>Se dau n elemente și se cere generarea tuturor submulțimilor ordonate de câte m elemente (m ≤ n). Diferența față de permutări constă în faptul că vectorul soluție are lungimea m, nu n. Condiția de validitate rămâne aceeași: unicitatea elementelor în vector.</p>
+
+                        <div class="img-container pt-5">
+                            <img width="75%" src="../assets/2 - aranjamente.png" style="background: white; padding: 20px; opacity: 0.9;" alt="aranjamente">
+                            <div class="img-label">// FIG.2 - EXEMPLU_GENERARE_ARANJAMENTE_GENERAT_DE_GPT</div>
+                        </div>
+
+                        <h3>3. Combinări</h3>
+                        <p>Se cer submulțimile de câte m elemente, unde ordinea elementelor NU contează. Pentru a evita duplicatele (de exemplu, să nu generăm și {1,2} și {2,1}), impunem o condiție suplimentară de ordine strict crescătoare.</p>
+                        <p>Condiția de validitate: x[k] > x[k-1]. Acest lucru asigură atât unicitatea elementelor, cât și eliminarea duplicatelor cauzate de ordine.</p>
+                        
+                        <div class="code-box">
+                            <div class="code-lang">C++ / Combinări (Sursă simplificată)</div>
+<pre>
+<span class="c-kw">void</span> <span class="c-fn">Back</span>(<span class="c-kw">int</span> k) {
+    <span class="c-cm">// i pleacă de la x[k-1]+1 pentru a asigura ordinea</span>
+    <span class="c-kw">for</span>(<span class="c-kw">int</span> i = x[k-1] + 1; i <= n; i++) {
+        x[k] = i;
+        <span class="c-kw">if</span>(k == m) Afisare();
+        <span class="c-kw">else</span> Back(k + 1);
+    }
+}
+</pre>
+                        </div>
+
+                        <h2>3.2. Algoritmi de generare și cod sursă C++</h2>
+                        <p>Mai jos este prezentată structura generică a algoritmului de backtracking utilizat pentru generarea acestor structuri. Această formă recursivă este coloana vertebrală a multor rezolvări din informatica de liceu.</p>
+
+                        <div class="code-box">
+                            <div class="code-lang">C++ / Structură Generică</div>
+<pre>
+<span class="c-kw">void</span> <span class="c-fn">Back</span>(<span class="c-kw">int</span> k) {
+    <span class="c-kw">for</span> (<span class="c-kw">int</span> i = 1; i <= n; i++) {
+        x[k] = i;
+        <span class="c-kw">if</span> (Valid(k)) {
+            <span class="c-kw">if</span> (k == n) { <span class="c-cm">// sau m, după caz</span>
+                Afisare();
+            } <span class="c-kw">else</span> {
+                Back(k + 1);
+            }
+        }
+    }
+}
+</pre>
+                        </div>
+
+                        <h2>3.3. Optimizarea procesului de căutare</h2>
+                        <p>Pentru a îmbunătăți performanța, se utilizează adesea vectori de frecvență (pentru permutări/aranjamente) pentru a verifica instantaneu dacă un element a fost deja utilizat, evitând astfel parcurgerea repetată a vectorului soluție. </p>
+                        <p>De asemenea, ajustarea limitelor instrucțiunii for în funcție de tipul structurii (de exemplu, la combinări i pleacă de la x[k-1] + 1) reduce drastic numărul de ramuri inutile explorate de algoritm.</p>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-5 px-3">
+                        <a href="teorie.html" class="nav-link-custom"><i class="bi bi-arrow-left-circle"></i> BACK</a>
+                        <a href="aplicatii.html" class="nav-link-custom">NEXT <i class="bi bi-arrow-right-circle"></i></a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-school">COLEGIUL NAȚIONAL „GEORGE COȘBUC” MOTRU</div>
+            <p style="text-align: center" class="small text-muted mb-0">Proiect de Atestat &bull; Tutunaru C.M. Darius-Mihai &bull; 2026</p>
+        </div>
+    </footer>
+
+
+</body>
+</html>

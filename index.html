@@ -3,44 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backtracking | Tutunaru C.M. Darius-Mihai</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
-    <!-- titlu-->
-    <title>Lumini și umbre ale conflictului</title>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-green: #39ff14;
+            --neon-pink: #ff0055;
+            --cyber-black: #050507;
+            --overlay: rgba(5, 5, 7, 0.75);
+        }
 
-    <!-- stiluri-->
-    <link rel="stylesheet" href="styles/style.css">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="stylesheet" href="/styles/styleindex.css">
+        body, html {
+            margin: 0; padding: 0;
+            background-color: var(--cyber-black);
+            color: white;
+            font-family: 'Space Grotesk', sans-serif;
+            scroll-behavior: smooth;
+        }
 
-    <!-- scripturi -->
-    <script src="/scripts/script.js"></script>
-    <script src="/scripts/components.js"></script>
-    <script src="https://cdn.tailwindcss.com"></script>
+        /* HERO - Secțiunea fixă */
+        .hero-parallax {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #0a0a15 0%, var(--cyber-black) 100%);
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
 
-    <!-- fonturi -->
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@1,100&display=swap" rel="stylesheet">
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 10vw, 6.5rem);
+            font-weight: 800;
+            letter-spacing: 12px;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            margin: 20px 0;
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+        }
+
+        .hero-info { font-family: 'Fira Code', monospace; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; }
+        .prof-coord { color: #666; }
+        .abs-name { color: var(--neon-green); font-weight: 700; font-size: 1.1rem; margin-top: 5px; }
+
+        /* PARALLAX LAYERS - Imagini cu contrast redus */
+        .parallax-layer {
+            position: relative;
+            z-index: 5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 0;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            border-top: 1px solid rgba(255,255,255,0.03);
+        }
+
+        
+        .card-cyber {
+            background: rgba(10, 10, 15, 0.95);
+            border: 1px solid rgba(0, 242, 255, 0.15);
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90%;
+            text-decoration: none;
+            color: white !important;
+            display: block;
+            position: relative;
+            transition: all 0.4s ease;
+            transform: translateZ(0); /* Anti-flicker */
+        }
+
+        .card-cyber:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background: #0a0a0f;
+        }
+
+        .card-cyber h2 { 
+            color: #ffffff !important; 
+            font-weight: 700; 
+            font-size: 2.2rem;
+            margin: 15px 0;
+        }
+
+        .card-cyber p { 
+            color: #cccccc !important; 
+            font-size: 1.1rem; 
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .step-num {
+            font-family: 'Fira Code', monospace;
+            color: var(--neon-green) !important;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+      
+        .bg-1 { background-image: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1518433278981-939779df5390?q=80&w=2070'); filter: contrast(0.85); }
+        .bg-2 { background-image: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070'); filter: contrast(0.85); }
+        .bg-3 { background-image: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1701099153587-6f28b448ff0e?q=80&w=875&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); filter: contrast(0.85); }
+        .bg-5 { background-image: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072'); filter: contrast(0.85); }
+        .bg-4 { background-image: linear-gradient(var(--overlay), var(--overlay)), url('https://images.unsplash.com/photo-1732400450419-8885516d7778?q=80&w=869&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); filter: contrast(0.85); }
+
+        /* FOOTER */
+        footer {
+            position: relative;
+            z-index: 10;
+            background: #000;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 1px solid #111;
+        }
+
+        .scroll-hint { 
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); 
+            font-family: 'Fira Code'; color: var(--neon-green); font-size: 0.75rem; animation: bounce 2s infinite; 
+        }
+        @keyframes bounce { 0%, 100% {transform: translate(-50%, 0);} 50% {transform: translate(-50%, -10px);} }
+    </style>
 </head>
 <body>
-    <div class="elemente">
-        <h1 class="titlu">Gaza - lumini și umbre <br>ale conflictului</h1>
-            <br><br><br>
-            <div class="citat">
-                <p align="justify"><q>Omenirea trebuie să pună capăt
-                    războiului, altfel războiul va
-                    pune capăt omenirii.</q></p>
-                <p align="right"><i>John F. Kennedy</i></p>
-            </div> 
-            <button onclick="window.location.href='inceputuri.html'" class="btn">
-                <img src="/assets/buton_play.png" alt="">
-            </button>    
-        
+
+    <div class="hero-parallax">
+        <div class="hero-content">
+            <div class="hero-info mb-4">
+                <div class="prof-coord">Profesor coordonator: <br> GIORGESCU EMILIA-MIHAELA</div>
+                <div class="abs-name">Absolvent: <br>TUTUNARU C.M. DARIUS-MIHAI</div>
+            </div>
+            <h1>BACKTRACKING</h1>
+            <p class="text-muted small" style="letter-spacing: 4px;">COLEGIUL NAȚIONAL „GEORGE COȘBUC” MOTRU</p>
+        </div>
+        <div class="scroll-hint">SCROLL_TO_EXPLORE <i class="bi bi-chevron-down"></i></div>
     </div>
-    
-       
+
+    <section class="parallax-layer bg-1">
+        <a href="pagini/teorie.html" class="card-cyber">
+            <span class="step-num">01 / CONCEPTUAL_FRAMEWORK</span>
+            <h2>Fundamente Teoretice</h2>
+            <p>Studiul mecanismului de căutare exhaustivă și a structurii spațiului stărilor. Înțelegerea regulilor de validitate care guvernează algoritmul.</p>
+            <div style="color: var(--neon-blue); font-size: 0.9rem;">DESCHIDE TEORIA <i class="bi bi-arrow-right"></i></div>
+        </a>
+    </section>
+
+    <section class="parallax-layer bg-2">
+        <a href="pagini/structuri.html" class="card-cyber">
+            <span class="step-num">02 / CORE_IMPLEMENTATION</span>
+            <h2>Structuri Combinatoriale</h2>
+            <p>Generarea riguroasă a permutărilor, aranjamentelor și combinărilor prin tehnici recursive. Analiza eficienței codului sursă.</p>
+            <div style="color: var(--neon-blue); font-size: 0.9rem;">REVIZUIEȘTE CODUL <i class="bi bi-arrow-right"></i></div>
+        </a>
+    </section>
+
+    <section class="parallax-layer bg-3">
+        <a href="pagini/aplicatii.html" class="card-cyber">
+            <span class="step-num">03 / PRACTICAL_ALGORITHMS</span>
+            <h2>Aplicații Practice</h2>
+            <p>Rezolvarea problemelor de logică și optimizare. Vizualizarea implementărilor de algoritm Backtracking în generarea structurilor.</p>
+            <div style="color: var(--neon-blue); font-size: 0.9rem;">VEZI APLICAȚIILE <i class="bi bi-arrow-right"></i></div>
+        </a>
+    </section>
+
+    <section class="parallax-layer bg-4">
+        <a href="pagini/enigma.html" class="card-cyber" style="border-color: rgba(255, 0, 85, 0.25);">
+            <span class="step-num" style="color: var(--neon-pink) !important;">04 / CRYPTANALYSIS_STUDY</span>
+            <h2>Mașina Enigma</h2>
+            <p>Analiza istorică și algoritmică a procesului de decriptare. Rolul căutării sistematice în spargerea codurilor din Al Doilea Război Mondial.</p>
+            <div style="color: var(--neon-pink); font-size: 0.9rem;">ACCESEAZĂ STUDIUL <i class="bi bi-arrow-right"></i></div>
+        </a>
+    </section>
+
+    <section class="parallax-layer bg-5">
+        <a href="pagini/bibliografie.html" class="card-cyber">
+            <span class="step-num">05 / DOCUMENTATION</span>
+            <h2>Bibliografie</h2>
+            <p>Consolidarea surselor de informare: manuale școlare, lucrări de specialitate și resurse digitale autorizate.</p>
+            <div style="color: var(--neon-blue); font-size: 0.9rem;">CONSULTĂ SURSELE <i class="bi bi-arrow-right"></i></div>
+        </a>
+    </section>
+
+    <footer>
+        <div style="color: var(--neon-blue); font-weight: 500; letter-spacing: 2px; font-size: 0.85rem;">COLEGIUL NAȚIONAL „GEORGE COȘBUC” MOTRU</div>
+        <div style="font-size: 0.75rem; opacity: 0.5; margin-top: 8px;">Proiect de Atestat &bull; Tutunaru C.M. Darius-Mihai &bull; 2026</div>
+    </footer>
+
 </body>
 </html>
-

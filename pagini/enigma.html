@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studiu de Caz: Enigma</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --neon-green: #39ff14;
+            --cyber-black: #050507;
+            --card-bg: rgba(10, 10, 15, 0.95);
+        }
+
+        body {
+            background-color: var(--cyber-black);
+            color: #eeeeee;
+            font-family: 'Space Grotesk', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .page-header {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            background-image: linear-gradient(rgba(5,5,7,0.85), rgba(5,5,7,0.85)), url('https://images.unsplash.com/photo-1518433278981-939779df5390?q=80&w=2070');
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+        }
+
+        .header-content h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin: 0;
+        }
+
+        .content-section { padding: 60px 0; }
+
+        .enigma-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.05);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .text-neon { color: var(--neon-blue); text-shadow: 0 0 10px rgba(0, 242, 255, 0.3); }
+
+        .image-container {
+            width: 100%;
+            background: #0a0a0c;
+            border: 1px solid #222;
+            border-radius: 15px;
+            padding: 15px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            filter: grayscale(30%) contrast(110%);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+        }
+
+        .highlight-data {
+            background: rgba(57, 255, 20, 0.05);
+            border-left: 4px solid var(--neon-green);
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+        }
+
+        .cyber-table {
+            width: 100%;
+            margin: 30px 0;
+            border-collapse: collapse;
+        }
+        .cyber-table th {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--neon-blue);
+            padding: 15px;
+            border-bottom: 2px solid var(--neon-blue);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .cyber-table td {
+            padding: 15px;
+            border-bottom: 1px solid #222;
+            font-size: 0.95rem;
+        }
+
+        .nav-link-custom {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-family: 'Fira Code', monospace;
+            transition: 0.3s;
+        }
+        .nav-link-custom:hover { color: var(--neon-green); }
+
+        footer {
+            padding: 80px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: #000;
+        }
+        .footer-school {
+            color: var(--neon-blue);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header">
+        <div class="header-content container text-center">
+            <a href="../index.html" class="nav-link-custom mb-3 d-inline-block"><i class="bi bi-arrow-left"></i> SYSTEM_EXIT</a>
+            <h1>Studiu de Caz: Enigma</h1>
+        </div>
+    </header>
+
+    <main class="content-section container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                
+                <div class="enigma-card">
+                    <h2 class="text-neon mb-4">8.1. Provocarea spațiului de căutare infinit</h2>
+                    <p>În timpul Celui de-al Doilea Război Mondial, Germania nazistă utiliza mașina Enigma pentru a cripta comunicațiile militare. Ceea ce o făcea aparent „invincibilă” era spațiul de căutare colosal generat de rotoarele interschimbabile și panoul de conexiuni.</p>
+                    
+                    <div class="image-container pt-4">
+                        <img width="50%" src="../assets/3 - enigma.jpg" alt="">
+                        
+                        <p class="small mt-2">FIG. 3 - MASINA_ENIGMA</p>
+                    </div>
+
+                    <div class="highlight-data">
+                        <i class="bi bi-cpu-fill me-2"></i> DATE TEHNICE ENIGMA:<br>
+                        • Configurații posibile: ~158,962,555,217,826,360,000<br>
+                        • Schimbarea cheii: La fiecare 24 de ore (miezul nopții)<br>
+                        • Restricție logică: O literă nu poate fi criptată ca ea însăși (punctul slab).
+                    </div>
+                </div>
+
+                <div class="enigma-card">
+                    <h2 class="text-neon mb-4">8.2. Alan Turing și Mașina „Bombe”: Backtracking-ul Mecanizat</h2>
+                    <p>Alan Turing a realizat că forța brută umană este inutilă, așa că a proiectat „The Bombe”, un dispozitiv electromecanic care automatiza procesul de căutare. Algoritmul nu căuta orbește, ci pleca de la un fragment de text presupus (ex: „WETTER” – vremea).</p>
+                    
+                    <p>Mecanismul aplica tăierea ramurilor (pruning): dacă o setare ducea la o imposibilitate logică, mecanismul „sărea” (backtrack) la următoarea configurație de rotoare.</p>
+
+                    <table class="cyber-table">
+                        <thead>
+                            <tr>
+                                <th>Metodă Analiză</th>
+                                <th>Viteză de explorare</th>
+                                <th>Eficiență</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Criptanaliză Umană</td>
+                                <td>Foarte mică (luni/ani)</td>
+                                <td>0% (în timp util)</td>
+                            </tr>
+                            <tr>
+                                <td>Mașina "Bombe" (Backtracking)</td>
+                                <td>Mecanizată (minute/ore)</td>
+                                <td>Rata de succes ridicată</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="image-container pt-4">
+                        <img width="50%" src="../assets/4 - bombe.jpg" alt="bobme">
+                        
+                        <p class="small mt-2">FIG.4 - MASINA_BOMBE</p>
+                    </div>
+                </div>
+
+                <div class="enigma-card">
+                    <h2 class="text-neon mb-4">8.3. Consolidarea computației moderne</h2>
+                    <p>Efortul de la Bletchley Park nu a dus doar la câștigarea războiului, ci a pus bazele Arhitecturii Von Neumann și a conceptului de algoritm programabil. Această explorare sistematică a „acului în carul cu fân” este bunicul algoritmilor de căutare pe care îi folosim azi în AI și securitate cibernetică.</p>
+                </div>
+
+                <div class="enigma-card border-success">
+                    <h2 class="text-neon mb-4">8.4. Reflecție personală</h2>
+                    <p>Studierea mașinii Enigma m-a făcut să înțeleg că programarea nu este doar despre scrierea de cod, ci despre găsirea unor metode ingenioase de a reduce complexitatea. Alan Turing a demonstrat că un algoritm bine gândit (precum Backtracking-ul optimizat) poate învinge o forță aparent infinită prin simpla logică a eliminării imposibilului.</p>
+                </div>
+
+                <div class="d-flex justify-content-between mt-5 px-3">
+                    <a href="aplicatii.html" class="nav-link-custom"><i class="bi bi-arrow-left-circle"></i> BACK</a>
+                    <a href="bibliografie.html" class="nav-link-custom">NEXT <i class="bi bi-arrow-right-circle"></i></a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-school">COLEGIUL NAȚIONAL „GEORGE COȘBUC” MOTRU</div>
+            <p style="text-align: center" class="small text-muted mb-0">Proiect de Atestat &bull; Tutunaru C.M. Darius-Mihai &bull; 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
